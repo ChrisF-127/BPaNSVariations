@@ -1,12 +1,12 @@
-﻿using System.Collections.Generic;
-using RimWorld;
-using Verse;
-using UnityEngine;
+﻿using BPaNSVariations.Settings;
 using HarmonyLib;
-using System.Reflection.Emit;
+using RimWorld;
+using System;
+using System.Collections.Generic;
 using System.Reflection;
-using BPaNSVariations.Settings;
-using static Verse.ThreadLocalDeepProfiler;
+using System.Reflection.Emit;
+using UnityEngine;
+using Verse;
 
 namespace BPaNSVariations.Utility
 {
@@ -370,11 +370,11 @@ namespace BPaNSVariations.Utility
 				}
 			}
 			if (!patched0 || !patched1)
-				Log.Error($"{nameof(BPaNSVariations)} failed to apply {nameof(ThingListGroupHelper_Includes_Transpiler)}");
+				Log.Error($"{nameof(BPaNSVariations)} failed to apply {nameof(ThingRequestGroupUtility_StoreInRegion_Transpiler)}");
 			return list;
 		}
 
-		static IEnumerable<CodeInstruction> WorkGiver_HaulToBiosculpterPod_PotentialWorkThingRequest_Transpiler(IEnumerable<CodeInstruction> instructions)
+		static IEnumerable<CodeInstruction> WorkGiver_HaulToBiosculpterPod_PotentialWorkThingRequest_Transpiler(IEnumerable<CodeInstruction> _)
 		{
 			//ldc.i4 >>ThingRequestGroup_BiosculpterPod<<
 			yield return new CodeInstruction(OpCodes.Ldc_I4, ThingRequestGroup_BiosculpterPod);
@@ -383,7 +383,7 @@ namespace BPaNSVariations.Utility
 			//ret NULL
 			yield return new CodeInstruction(OpCodes.Ret);
 		}
-		static IEnumerable<CodeInstruction> JobGiver_GetNeuralSupercharge_ClosestSupercharger_Transpiler(IEnumerable<CodeInstruction> instructions, ILGenerator generator)
+		static IEnumerable<CodeInstruction> JobGiver_GetNeuralSupercharge_ClosestSupercharger_Transpiler(IEnumerable<CodeInstruction> instructions)
 		{
 			// Original replacement using a field:
 			// ++ ldsfld System.Int32 BPaNSVariations.HarmonyPatches::ThingRequestGroup_NeuralSupercharger
