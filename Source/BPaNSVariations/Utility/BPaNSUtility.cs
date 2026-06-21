@@ -15,6 +15,13 @@ namespace BPaNSVariations.Utility
 		#region CONSTRUCTORS
 		static BPaNSUtility()
 		{
+			// floor effect for 1x1 neural supercharger
+			var neuralSuperchargerChargedFloor_1x1_Center = DefDatabase<FleckDef>.GetNamed("NeuralSuperchargerChargedFloor_1x1_Center");
+			neuralSuperchargerChargedFloor_1x1_Center.graphicData.drawSize.y = 1f;
+			var neuralSuperchargerCharged_1x1_Center = DefDatabase<EffecterDef>.GetNamed("NeuralSuperchargerCharged_1x1_Center");
+			neuralSuperchargerCharged_1x1_Center.children.First(e => e.fleckDef.defName == "NeuralSuperchargerChargedFloor").fleckDef = neuralSuperchargerChargedFloor_1x1_Center;
+			BPaNSDefOf.NeuralSupercharger_1x1_Center.GetCompProperties<CompProperties_NeuralSupercharger>().effectCharged = neuralSuperchargerCharged_1x1_Center;
+
 			// floor effect for 1x2 neural supercharger
 			var neuralSuperchargerChargedFloor_1x2_Center = DefDatabase<FleckDef>.GetNamed("NeuralSuperchargerChargedFloor_1x2_Center");
 			neuralSuperchargerChargedFloor_1x2_Center.graphicData.drawSize.y = 2f;
@@ -100,6 +107,7 @@ namespace BPaNSVariations.Utility
 		public static IEnumerable<ThingDef> GetNeuralSuperchargerDefs()
 		{
 			yield return ThingDefOf.NeuralSupercharger;
+			yield return BPaNSDefOf.NeuralSupercharger_1x1_Center;
 			yield return BPaNSDefOf.NeuralSupercharger_1x2_Center;
 		}
 		public static bool IsDefNeuralSupercharger(ThingDef def) =>

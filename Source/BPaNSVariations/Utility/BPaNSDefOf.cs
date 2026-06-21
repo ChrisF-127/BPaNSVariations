@@ -12,6 +12,7 @@ namespace BPaNSVariations.Utility
 		public static ThingDef BiosculpterPod_1x2_Center;
 		public static ThingDef BiosculpterPod_1x3_Center;
 
+		public static ThingDef NeuralSupercharger_1x1_Center;
 		public static ThingDef NeuralSupercharger_1x2_Center;
 
 		public static ThingDef SleepAccelerator;
