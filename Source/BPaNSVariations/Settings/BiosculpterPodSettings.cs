@@ -301,7 +301,7 @@ namespace BPaNSVariations.Settings
 
 		public static void ApplyCleanlinessCurve()
 		{
-			BiosculpterPodSpeedFactorStatDef.roomlessScore = CleanlinessEffectCurve.MinBy(v => v.x).y;
+			BiosculpterPodSpeedFactorStatDef.roomlessScore = GenCollection.MinBy(CleanlinessEffectCurve, v => v.x).y;
 		}
 		#endregion
 
