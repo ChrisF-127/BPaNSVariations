@@ -122,6 +122,30 @@
 		<xpath>Defs</xpath>
 		<value>
 			<FleckDef ParentName="NeuralSuperchargerChargedFloorBase">
+				<defName>NeuralSuperchargerChargedFloor_1x1_Center</defName>
+				<!-- adjusted via code -->
+			</FleckDef>
+			<EffecterDef ParentName="NeuralSuperchargerChargedBase">
+				<defName>NeuralSuperchargerCharged_1x1_Center</defName>
+				<!-- adjusted via code -->
+			</EffecterDef>
+			<ThingDef ParentName="NeuralSuperchargerBase">
+				<defName>NeuralSupercharger_1x1_Center</defName>
+				<label>neural supercharger (1x1)</label>
+				<graphicData>
+					<texPath>NeuralSupercharger/NeuralSupercharger_1x1</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<shadowData>
+						<volume>(0.85,0.6,1.5)</volume>
+					</shadowData>
+					<drawSize>(1.05,1.05)</drawSize>
+				</graphicData>
+				<size>(1,1)</size>
+				<interactionCellOffset>(0,0,1)</interactionCellOffset>
+				<designatorDropdown>SY_BNV_NeuralSuperchargers</designatorDropdown>
+			</ThingDef>
+		
+			<FleckDef ParentName="NeuralSuperchargerChargedFloorBase">
 				<defName>NeuralSuperchargerChargedFloor_1x2_Center</defName>
 				<!-- adjusted via code -->
 			</FleckDef>
@@ -129,7 +153,6 @@
 				<defName>NeuralSuperchargerCharged_1x2_Center</defName>
 				<!-- adjusted via code -->
 			</EffecterDef>
-		
 			<ThingDef ParentName="NeuralSuperchargerBase">
 				<defName>NeuralSupercharger_1x2_Center</defName>
 				<label>neural supercharger (1x2)</label>
